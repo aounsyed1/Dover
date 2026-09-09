@@ -748,35 +748,35 @@
           </div>
         </div>
       </div>
-      <form class="contact-form" id="enquiry-form" action="https://formsubmit.co/info@doverdriving.com" method="POST">
+      <form class="contact-form" id="inquiry-form" action="https://formsubmit.co/info@doverdriving.com" method="POST">
         <h3>Get Pricing or Book a Lesson Now</h3>
-        <input type="hidden" name="_subject" value="New lesson enquiry from doverdriving.com"/>
+        <input type="hidden" name="_subject" value="New lesson inquiry from doverdriving.com"/>
         <input type="hidden" name="_template" value="table"/>
         <input type="hidden" name="_captcha" value="false"/>
         <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off"/>
         <div class="form-row">
           <div class="form-group">
-            <label for="enquiry-name">Full Name *</label>
-            <input id="enquiry-name" type="text" name="name" placeholder="Jane Smith" required autocomplete="name"/>
+            <label for="inquiry-name">Full Name *</label>
+            <input id="inquiry-name" type="text" name="name" placeholder="Jane Smith" required autocomplete="name"/>
           </div>
           <div class="form-group">
-            <label for="enquiry-email">Email *</label>
-            <input id="enquiry-email" type="email" name="email" placeholder="jane@example.com" required autocomplete="email"/>
+            <label for="inquiry-email">Email *</label>
+            <input id="inquiry-email" type="email" name="email" placeholder="jane@example.com" required autocomplete="email"/>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="enquiry-phone">Phone</label>
-            <input id="enquiry-phone" type="tel" name="phone" placeholder="302-000-0000" autocomplete="tel"/>
+            <label for="inquiry-phone">Phone</label>
+            <input id="inquiry-phone" type="tel" name="phone" placeholder="302-000-0000" autocomplete="tel"/>
           </div>
           <div class="form-group">
-            <label for="enquiry-city">City *</label>
-            <input id="enquiry-city" type="text" name="city" placeholder="Dover" required autocomplete="address-level2"/>
+            <label for="inquiry-city">City *</label>
+            <input id="inquiry-city" type="text" name="city" placeholder="Dover" required autocomplete="address-level2"/>
           </div>
         </div>
         <div class="form-group">
-          <label for="enquiry-subject">Subject *</label>
-          <select id="enquiry-subject" name="subject" required>
+          <label for="inquiry-subject">Subject *</label>
+          <select id="inquiry-subject" name="subject" required>
             <option value="">Select a lesson or package...</option>
             <option>First Evaluation Lesson</option>
             <option>Single Lesson</option>
@@ -790,8 +790,8 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="enquiry-message">Message *</label>
-          <textarea id="enquiry-message" name="message" placeholder="Tell us a bit about yourself and what you're looking for..." required></textarea>
+          <label for="inquiry-message">Message *</label>
+          <textarea id="inquiry-message" name="message" placeholder="Tell us a bit about yourself and what you're looking for..." required></textarea>
         </div>
         <button type="submit" class="form-submit">Send Message</button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
@@ -815,7 +815,7 @@
       }
     }
 
-    document.getElementById('enquiry-form').addEventListener('submit', function (e) {
+    document.getElementById('inquiry-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var form = e.target;
       var button = form.querySelector('.form-submit');
@@ -842,7 +842,7 @@
           city: data.get('city'),
           subject: data.get('subject'),
           message: data.get('message'),
-          _subject: 'New lesson enquiry from doverdriving.com',
+          _subject: 'New lesson inquiry from doverdriving.com',
           _template: 'table',
           _captcha: 'false'
         })
@@ -851,7 +851,7 @@
         .then(function (result) {
           if (result.success === true || result.success === 'true') {
             status.className = 'form-status success';
-            status.textContent = 'Thanks — your enquiry has been sent. We will get back to you soon.';
+            status.textContent = 'Thanks — your inquiry has been sent. We will get back to you soon.';
             form.reset();
           } else {
             throw new Error(result.message || 'Send failed');
